@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#140d24" />
+    <meta
+      name="description"
+      content="Eine interaktive, musikalische Inszenierung von Richard Strauss’ Der Abend nach Friedrich Schiller."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Der Abend · Richard Strauss</title>
+  </head>
+  <body>
+    <main id="experience" class="experience is-intro">
+      <canvas
+        id="scene"
+        role="img"
+        aria-label="Ein aufgewühltes Meer bewegt sich unter dem warmen Abendhimmel"
+      ></canvas>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <a class="brand" href="#intro" aria-label="Zurück zum Anfang">
+          <span class="brand-number">OP. 34 · NR. 1</span>
+          <span class="brand-title">Der Abend</span>
+        </a>
+        <div class="masthead-actions">
+          <button id="introduction-open" class="text-button" type="button">Einführung</button>
+          <button id="poem-open" class="text-button" type="button">Ganzes Gedicht</button>
+        </div>
+      </header>
+
+      <section id="intro" class="intro" aria-labelledby="title">
+        <p class="kicker">Richard Strauss · Friedrich Schiller</p>
+        <h1 id="title">Der Abend</h1>
+        <p class="intro-copy">Eine musikalische Reise durch die Dämmerung</p>
+        <button id="start" class="start-button" type="button">
+          <span>Erlebnis beginnen</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.75 6.2v11.6L18 12 8.75 6.2Z" />
+          </svg>
+        </button>
+        <p class="audio-error" role="alert">Die Aufnahme konnte nicht geladen werden.</p>
+      </section>
+
+      <p id="act-announcement" class="act-announcement" aria-live="polite" hidden inert></p>
+
+      <aside id="lyric" class="lyric" aria-live="polite" aria-atomic="true" hidden inert>
+        <p id="lyric-line" aria-label="Senke, strahlender Gott, die Fluren dürsten">
+          <span id="lyric-line-current" class="lyric-line-word lyric-line-current" aria-hidden="true">Senke, strahlender Gott, die Fluren dürsten</span>
+          <span id="lyric-line-next" class="lyric-line-word lyric-line-next" aria-hidden="true"></span>
+        </p>
+      </aside>
+
+      <nav class="movements" aria-label="Vier Verwandlungen des Gedichts" hidden inert>
+        <ol>
+          <li class="is-active" data-chapter="0"><span>I</span><em>SOL</em></li>
+          <li data-chapter="1"><span>II</span><em>UNDA</em></li>
+          <li data-chapter="2"><span>III</span><em>AMOR</em></li>
+          <li data-chapter="3"><span>IV</span><em>NOX</em></li>
+        </ol>
+      </nav>
+
+      <section class="player" aria-label="Wiedergabe" hidden inert>
+        <button id="play-toggle" class="player-button" type="button" aria-label="Pause">
+          <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+          </svg>
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.75 6.2v11.6L18 12 8.75 6.2Z" />
+          </svg>
+        </button>
+        <span id="current-time" class="time">0:00</span>
+        <label class="progress-label">
+          <span class="sr-only">Position im Werk</span>
+          <input id="progress" type="range" min="0" max="710" value="0" step="0.1" />
+        </label>
+        <span id="duration" class="time">11:50</span>
+        <label class="volume-label">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 9.5v5h3.6l4.4 3.7V5.8L8.6 9.5H5Zm10.2-.8a5 5 0 0 1 0 6.6M17.6 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <span class="sr-only">Lautstärke</span>
+          <input id="volume" type="range" min="0" max="1" value="0.8" step="0.05" />
+        </label>
+      </section>
+
+      <section id="ending" class="ending" aria-labelledby="ending-title" aria-hidden="true" hidden inert>
+        <p class="kicker">IV · NOX</p>
+        <h2 id="ending-title">Phöbus, der Liebende, ruht.</h2>
+        <div class="ending-actions">
+          <button id="restart" class="start-button compact" type="button">Noch einmal erleben</button>
+          <button id="poem-open-end" class="text-button" type="button">Ganzes Gedicht</button>
+        </div>
+      </section>
+
+      <p id="status" class="sr-only" aria-live="polite"></p>
+      <p id="scene-description" class="sr-only">
+        Ein aufgewühltes Meer bewegt sich unter dem warmen Abendhimmel.
+      </p>
+    </main>
+
+    <dialog id="poem-dialog" class="poem-dialog" aria-labelledby="poem-title">
+      <button id="poem-close" class="dialog-close" type="button" aria-label="Gedicht schließen">×</button>
+      <p class="kicker">Friedrich Schiller · Nach einem Gemälde</p>
+      <h2 id="poem-title">Der Abend</h2>
+      <div class="poem-columns">
+        <p>
+          Senke, strahlender Gott, die Fluren dürsten<br />
+          Nach erquickendem Tau, der Mensch verschmachtet,<br />
+          <span> Matter ziehen die Rosse,</span><br />
+          <span>  Senke den Wagen hinab!</span>
+        </p>
+        <p>
+          Siehe, wer aus des Meers kristallner Woge<br />
+          Lieblich lächelnd dir winkt! Erkennt dein Herz sie?<br />
+          <span> Rascher fliegen die Rosse.</span><br />
+          <span>  Thetys, die göttliche, winkt.</span>
+        </p>
+        <p>
+          Schnell vom Wagen herab in ihre Arme<br />
+          Springt der Führer, den Zaum ergreift Kupido,<br />
+          <span> Stille halten die Rosse,</span><br />
+          <span>  Trinken die kühlende Flut.</span>
+        </p>
+        <p>
+          An dem Himmel herauf mit leisen Schritten<br />
+          Kommt die duftende Nacht; ihr folgt die süße<br />
+          <span> Liebe. Ruhet und liebet!</span><br />
+          <span>  Phöbus, der Liebende, ruht.</span>
+        </p>
+      </div>
+    </dialog>
+
+    <dialog id="introduction-dialog" class="poem-dialog introduction-dialog" aria-labelledby="introduction-title">
+      <button id="introduction-close" class="dialog-close" type="button" aria-label="Einführung schließen">×</button>
+      <p class="kicker">Richard Strauss · Friedrich Schiller</p>
+      <h2 id="introduction-title">Der Abend</h2>
+      <div class="introduction-copy">
+        <p>
+          Schillers Gedicht erzählt den Abend als Vereinigung von Sonne und Meer. Über den dürstenden
+          Fluren erklingt der Ruf an Phöbus, den Gott der Sonne, vom Himmel herabzusteigen. Thetys, die
+          Göttin des Meeres, lockt ihn in ihre Arme, während Kupido, der Gott der Liebe, die Zügel seines
+          Wagens übernimmt. Als Phöbus und Thetys zueinanderfinden, steigen Nacht und Liebe empor – und
+          mit ihnen die Ruhe. Die Welt wird still.
+        </p>
+        <p>
+          Richard Strauss macht diese Bilder in der Musik hörbar. Zu Beginn liegt eine drückende Schwere
+          über den Stimmen, als trügen sie die Hitze des Tages und den Durst der Fluren. Dann setzt sich die
+          Musik in Bewegung: Im rhythmischen Drängen klingt der Ritt des Sonnenwagens an, immer bewegter
+          dem Meer entgegen. Mit der Begegnung von Phöbus und Thetys findet sie allmählich zur Ruhe. Die
+          Stimmen werden zu Wellen, zu Nacht und schließlich zu einem stillen Atem der Liebe.
+        </p>
+      </div>
+    </dialog>
+
+    <audio id="audio" preload="metadata" src="%BASE_URL%audio/der-abend.mp3"></audio>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
